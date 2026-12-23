@@ -25,6 +25,26 @@
   <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png" />
   <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="icons/icon-512x512.png" />
+
+  <script>
+    (function () {
+      var KEY = 'espochpass_chunk_reload';
+      function handleChunkError(e) {
+        var msg = (e && (e.message || (e.reason && e.reason.message))) || '';
+        if (/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module/i.test(msg)) {
+          if (!sessionStorage.getItem(KEY)) {
+            sessionStorage.setItem(KEY, '1');
+            location.reload();
+          }
+        }
+      }
+      window.addEventListener('error', handleChunkError, true);
+      window.addEventListener('unhandledrejection', handleChunkError);
+      window.addEventListener('load', function () {
+        setTimeout(function () { sessionStorage.removeItem(KEY); }, 10000);
+      });
+    })();
+  </script>
 </head>
 
 <body>

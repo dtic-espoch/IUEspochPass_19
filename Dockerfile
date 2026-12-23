@@ -3,12 +3,14 @@ FROM node:22-alpine AS build
 WORKDIR /usr/src/app
 
 ARG BUILD_CONFIG=production
+ARG BUILD_VERSION=dev
 
 COPY package*.json ./
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
 COPY . .
-RUN npx ng build --configuration=${BUILD_CONFIG}
+RUN npx ng build --configuration=${BUILD_CONFIG} \
+    && printf '{"version":"%s"}\n' "${BUILD_VERSION}" > dist/iuespoch-pass-19/browser/version.json
 
 FROM nginx:alpine AS production
 
