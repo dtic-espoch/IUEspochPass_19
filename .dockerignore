@@ -1,0 +1,11 @@
+node_modules
+dist
+.angular
+.git
+.gitignore
+.vscode
+.qodo
+npm-debug.log
+*.docx
+*.pdf
+*.md
